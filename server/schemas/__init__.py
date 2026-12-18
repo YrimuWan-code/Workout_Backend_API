@@ -1,0 +1,3 @@
+from server.schemas.workout_schema import WorkoutSchema
+from server.schemas.exercise_schema import ExerciseSchema
+from server.schemas.workout_exercise_schema import WorkoutExerciseSchema
