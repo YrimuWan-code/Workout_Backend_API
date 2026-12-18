@@ -1,6 +1,8 @@
 
 from datetime import date
 
+from sqlalchemy.orm import validates
+
 from server import db
 
 
@@ -27,6 +29,21 @@ class Workout(db.Model):
         back_populates="workout",
         cascade="all, delete-orphan"
     )
+
+    @validates("name")
+    def validate_name(self, key, value):
+        if not isinstance(value, str):
+            raise ValueError("Workout name must be text.")
+
+        value = value.strip()
+
+        if not value:
+            raise ValueError("Workout name cannot be empty.")
+
+        if len(value) > 100:
+            raise ValueError("Workout name cannot exceed 100 characters.")
+
+        return value
 
     def __repr__(self):
         return f"<Workout {self.name}>"
